@@ -28,7 +28,7 @@ No other paths are in this sprint. Auth, live stats feeds, editing players, paym
 ## Root layout
 
 - File: `src/routes/__root.tsx`
-- Role: shared shell for every page. It holds the HTML document Start needs, the “Hockey Ops Directory” header, a nav placeholder, and `<Outlet />` where the child route appears.
+- Role: shared shell for every page. It holds the HTML document Start needs, the “Hockey Ops Directory” header, `AppNav` (Home, Players, Games), and `<Outlet />` where the child route appears.
 - Out of scope for root: player tables, game lists, filters, and data loading. Those belong on the child pages in later steps.
 
 ## Generated route tree
@@ -36,7 +36,7 @@ No other paths are in this sprint. Auth, live stats feeds, editing players, paym
 - File: `src/routeTree.gen.ts`
 - Role: wiring TanStack Router generates from the files in `src/routes/`. The dev script (`npm run dev`, which runs `vite dev`) refreshes it. `npm run generate-routes` runs a Vite build, which refreshes it too.
 - Rule: change files under `src/routes/`, then let the tool regenerate this file. Do not hand-edit it into a shape the generator will wipe.
-- What the folder contains now: `__root.tsx` and `index.tsx` only. The generated tree therefore wires the root and `/`. The players and games files in the table above are planned. They are not created in this step, so they must not appear in the generated tree yet.
+- What the folder contains now: `__root.tsx`, `index.tsx`, `players/index.tsx`, and `games/index.tsx`. The generated tree wires `/`, `/players/`, and `/games/`. `players/$playerId.tsx` is still planned, so a player-detail id must not appear in the generated tree yet.
 
 ## Layout + child relationship (target)
 
@@ -48,20 +48,19 @@ __root (shell: header + outlet)
 └── games/index              → /games
 ```
 
-Only the root shell and `/` exist in `src/routes/` today. The other three files are the target for the next route step.
+The root shell, `/`, `/players`, and `/games` exist in `src/routes/` today. `players/$playerId.tsx` is still the next route file.
 
 ## Acceptance hooks from the brief
 
 - [ ] Every player has a shareable URL shaped like `/players/<id>` (not only a click that never changes the address bar).
-- [ ] Home, players list, and games each have their own path staff can type or bookmark.
-- [ ] Root layout is one place for shared chrome so pages stay consistent.
-- [ ] No extra mystery routes required for sprint 1 beyond this table.
+- [x] Home, players list, and games each have their own path staff can type or bookmark.
+- [x] Root layout is one place for shared chrome so pages stay consistent.
+- [x] No extra mystery routes required for sprint 1 beyond this table.
 
-The first two hooks are the contract for later page steps. They are unchecked because those route files are not built yet. The player path is still defined here as dynamic and bookmarkable: the id lives in the path (`/players/42`), not only in a click that leaves the address bar on `/players`.
+The player-detail hook stays open: `$playerId` is defined here as a bookmarkable path (`/players/42`), and that route file is not built yet.
 
 ## Deferred to later steps
 
-- Page UI for home, the players list, one player, and the games list
+- Player detail page at `/players/$playerId`
 - Validating `$playerId` and search params
-- Server-rendered directory data in the first HTML
-- Primary nav links to Home, Players, and Games (the root has a placeholder only)
+- Server-rendered directory data in the first HTML (the three static pages are placeholder shells)

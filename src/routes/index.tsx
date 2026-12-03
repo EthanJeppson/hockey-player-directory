@@ -1,14 +1,23 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({
+  component: HomePage,
+})
 
-function Home() {
+function HomePage() {
   return (
-    <div className="p-8">
-      <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
-      <p className="mt-4 text-lg">
-        Edit <code>src/routes/index.tsx</code> to get started.
+    <main className="mx-auto max-w-3xl p-6">
+      <h1 className="text-2xl font-bold text-slate-900">
+        Hockey Ops Player Directory
+      </h1>
+      <p className="mt-2 text-slate-600">
+        Landing page for hockey operations staff. Open Players for the roster
+        list or Games for the schedule.
       </p>
-    </div>
+      <p className="mt-4 rounded-md bg-slate-100 p-3 text-sm text-slate-700">
+        Placeholder: directory counts are not loaded yet. Seed rows arrive in a
+        later step.
+      </p>
+    </main>
   )
 }
