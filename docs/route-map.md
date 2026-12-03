@@ -36,7 +36,7 @@ No other paths are in this sprint. Auth, live stats feeds, editing players, paym
 - File: `src/routeTree.gen.ts`
 - Role: wiring TanStack Router generates from the files in `src/routes/`. The dev script (`npm run dev`, which runs `vite dev`) refreshes it. `npm run generate-routes` runs a Vite build, which refreshes it too.
 - Rule: change files under `src/routes/`, then let the tool regenerate this file. Do not hand-edit it into a shape the generator will wipe.
-- What the folder contains now: `__root.tsx`, `index.tsx`, `players/index.tsx`, and `games/index.tsx`. The generated tree wires `/`, `/players/`, and `/games/`. `players/$playerId.tsx` is still planned, so a player-detail id must not appear in the generated tree yet.
+- What the folder contains now: `__root.tsx`, `index.tsx`, `players/index.tsx`, `players/$playerId.tsx`, and `games/index.tsx`. The generated tree wires `/`, `/players/`, `/players/$playerId`, and `/games/`.
 
 ## Layout + child relationship (target)
 
@@ -48,19 +48,18 @@ __root (shell: header + outlet)
 └── games/index              → /games
 ```
 
-The root shell, `/`, `/players`, and `/games` exist in `src/routes/` today. `players/$playerId.tsx` is still the next route file.
+The root shell, `/`, `/players`, `/players/$playerId`, and `/games` exist in `src/routes/` today.
 
 ## Acceptance hooks from the brief
 
-- [ ] Every player has a shareable URL shaped like `/players/<id>` (not only a click that never changes the address bar).
+- [x] Every player has a shareable URL shaped like `/players/<id>` (not only a click that never changes the address bar).
 - [x] Home, players list, and games each have their own path staff can type or bookmark.
 - [x] Root layout is one place for shared chrome so pages stay consistent.
 - [x] No extra mystery routes required for sprint 1 beyond this table.
 
-The player-detail hook stays open: `$playerId` is defined here as a bookmarkable path (`/players/42`), and that route file is not built yet.
+Player detail is a path param named `playerId`. The shell shows the id from the URL. Seed roster fields are still a later step. See `docs/params-design-notes.md`.
 
 ## Deferred to later steps
 
-- Player detail page at `/players/$playerId`
-- Validating `$playerId` and search params
-- Server-rendered directory data in the first HTML (the three static pages are placeholder shells)
+- Validating search params
+- Server-rendered directory data in the first HTML (pages are still placeholder shells; `playerId` is only checked as a non-empty string)
